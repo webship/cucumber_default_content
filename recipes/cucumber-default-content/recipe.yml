@@ -1,0 +1,5 @@
+name: Cucumber Default Content
+description: The default content of the Cucumber distribution. A Features link in the administration menu.
+type: Content
+install:
+  - menu_link_content

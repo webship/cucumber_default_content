@@ -1,9 +1,11 @@
 # Cucumber Default Content
 
 Provides default content for the Cucumber Automated Functional
-Acceptance Testing Management system. The content ships as
+Acceptance Testing Management system. The content ships as a Drupal
+recipe and is imported once, when the module is installed, by Drupal
+core's default content importer. The contrib
 [Default Content](https://www.drupal.org/project/default_content)
-YAML files and is imported once, when the module is installed.
+module is not needed.
 
 
 ## Table of contents
@@ -16,7 +18,8 @@ YAML files and is imported once, when the module is installed.
 
 ## Features
 
-- A `content/` directory read by Default Content on install.
+- A `recipes/cucumber-default-content/` recipe with a `content/`
+  directory, applied from `hook_install()`.
 - One `menu_link_content` entity: a **Features** link in the `admin`
   menu, under `system.admin`, pointing at `internal:/features` with
   weight `1`.
@@ -25,10 +28,8 @@ YAML files and is imported once, when the module is installed.
 ## Requirements
 
 - Drupal core (see `core_version_requirement` in
-  `cucumber_default_content.info.yml`).
-- [Default Content](https://www.drupal.org/project/default_content)
-  `^2.0@beta` — declared both as a Composer requirement and as a
-  module dependency in the info file.
+  `cucumber_default_content.info.yml`), with its Custom Menu Links
+  (`menu_link_content`) module.
 
 The `/features` route itself comes from the Cucumber stack (the
 Gherkin/Cucumber modules); this module only adds the menu link that
@@ -44,8 +45,8 @@ composer require drupal/cucumber_default_content
 drush en cucumber_default_content
 ```
 
-Enabling the module pulls in `default_content` and imports every entity
-under `content/`.
+Enabling the module applies the `cucumber-default-content` recipe,
+which imports every entity under its `content/` directory.
 
 
 ## Usage
@@ -56,6 +57,23 @@ After install, log in as an administrator and open `/admin`. The
 
 The imported entities keep the UUIDs recorded in `content/`, so they
 can be edited or deleted like any other content. Re-installing the
-module re-imports anything that was removed. To change what ships,
-export an entity with Default Content and add the resulting YAML file
-under `content/<entity_type>/<uuid>.yml`.
+module, or applying the recipe again, re-imports anything that was
+removed and skips anything that still exists, so nothing is duplicated.
+That includes entities a site imported earlier with the contrib Default
+Content module: they have the same UUIDs.
+
+```
+drush recipe modules/contrib/cucumber_default_content/recipes/cucumber-default-content
+```
+
+To change what ships, export an entity with core's exporter and add the
+resulting YAML file under
+`recipes/cucumber-default-content/content/<entity_type>/<uuid>.yml`:
+
+```
+php core/scripts/drupal content:export menu_link_content <id>
+```
+
+Sites that had the contrib module installed only for this module can
+uninstall it. If Composer has already removed its code, `drush updb`
+removes it from the list of installed modules.

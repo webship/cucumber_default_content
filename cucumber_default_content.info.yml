@@ -4,4 +4,4 @@ type: module
 package: Cucumber
 core_version_requirement: ^11.4 || ^12
 dependencies:
-  - default_content:default_content
+  - drupal:menu_link_content
