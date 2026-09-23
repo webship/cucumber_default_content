@@ -3,7 +3,6 @@
   "description": "Provides default content for the Cucumber Automated Functional Acceptance Testing Management system.",
   "type": "drupal-module",
   "license": "GPL-1.0-or-later",
-  "minimum-stability": "dev",
   "authors": [
     {
       "name": "Webship.co",
@@ -24,6 +23,6 @@
   "require": {
     "drupal/core": "^11.4 || ^12",
     "drupal/webpatches": "~12.0",
-    "drupal/webdev": "12.0.x-dev"
+    "drupal/webdev": "~12.0"
   }
 }
