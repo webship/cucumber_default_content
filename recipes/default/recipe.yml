@@ -1,0 +1,9 @@
+name: 'Cucumber Default Content'
+description: 'Gives a site the default content of the Cucumber Automated Functional Acceptance Testing Management system: the Features link in the administration menu.'
+type: install
+recipes:
+  # The default content, and the Custom Menu Links module it needs.
+  - cucumber-default-content
+install:
+  # Last, after the content it stands for: the Cucumber Default Content module.
+  - cucumber_default_content
