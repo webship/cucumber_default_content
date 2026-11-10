@@ -8,7 +8,7 @@ include:
 
 cspell:
   stage: validate
-  image: node:20
+  image: node:24
   before_script:
     - npm install -g cspell
   script:
@@ -28,7 +28,7 @@ cspell:
 # The paired .eslintignore excludes vendor/, .yarn/, web/ and node_modules/ so
 # `eslint .` only lints real module source.
 .lint-yarn:
-  image: node:20
+  image: node:24
   dependencies: []
   variables:
     YARN_ENABLE_GLOBAL_CACHE: "false"
@@ -134,6 +134,7 @@ stylelint:
 webship-js-test:
   extends: .drupal-node-base
   script:
+    - ./node_modules/.bin/cucumber-js --config cucumber.js --dry-run
     - ./node_modules/.bin/cucumber-js --config cucumber.js --tags "not @wip"
   artifacts:
     when: always
@@ -145,3 +146,7 @@ webship-js-test:
     reports:
       junit: tests/reports/junit.xml
   allow_failure: false
+
+variables:
+  # No yarn.lock is committed; Yarn 4 defaults to immutable installs on CI and would refuse to write one.
+  YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
