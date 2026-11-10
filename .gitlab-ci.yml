@@ -6,6 +6,12 @@ include:
       - "/includes/include.drupalci.variables.yml"
       - "/includes/include.drupalci.workflows.yml"
 
+.composer-base:
+  variables:
+    # Drupal core's own Yarn 4.9.1 reads the project .yarnrc.yml too and rejects its newer npmMinimalAgeGate setting.
+    YARN_RC_FILENAME: .yarnrc.core.yml
+    YARN_NODE_LINKER: node-modules
+
 cspell:
   stage: validate
   image: node:24
@@ -148,5 +154,5 @@ webship-js-test:
   allow_failure: false
 
 variables:
-  # No yarn.lock is committed; Yarn 4 defaults to immutable installs on CI and would refuse to write one.
+  # Yarn 4 makes installs immutable on CI; let a job update yarn.lock instead of failing when it is behind package.json.
   YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
