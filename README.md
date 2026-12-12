@@ -77,3 +77,7 @@ php core/scripts/drupal content:export menu_link_content <id>
 Sites that had the contrib module installed only for this module can
 uninstall it. If Composer has already removed its code, `drush updb`
 removes it from the list of installed modules.
+
+## Sponsor
+
+This project is free and open source. If it helps your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps the Webship projects working with every new Drupal release.
